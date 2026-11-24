@@ -1,4 +1,5 @@
 import Papa from "papaparse";
+import { createId } from "./create-id";
 import { isCategory, isTransaction, type Transaction } from "./demo-data";
 
 export const downloadFile = (contents: string, filename: string, mime = "text/csv;charset=utf-8;") => {
@@ -24,7 +25,7 @@ export const parseImport = (csv: string, existing: Transaction[]) => {
     const amount = Math.round(Number(amountText) * 100);
     const category = row.category?.trim();
     if (!(isCategory(category) || category === "Income")) throw new Error(`Row ${index + 2}: unrecognised category.`);
-    const t: Transaction = { id: crypto.randomUUID(), date: row.date?.trim(), description: row.description?.trim(), amount, category };
+    const t: Transaction = { id: createId(), date: row.date?.trim(), description: row.description?.trim(), amount, category };
     if (!isTransaction(t)) throw new Error(`Row ${index + 2}: check the date (YYYY-MM-DD), description, amount and category. Positive amounts must use Income.`);
     const key = transactionKey(t);
     if (keys.has(key)) { duplicates++; continue; }

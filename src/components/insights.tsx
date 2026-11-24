@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowUpIcon, ChartNoAxesCombinedIcon, PlusIcon, SparklesIcon, WalletIcon, TrendingDownIcon, SquareIcon } from "lucide-react";
 import { useDemo } from "@/components/demo-provider";
 import { getDemoReply } from "@/lib/demo-chat";
+import { createId } from "@/lib/create-id";
 import { monthLabel } from "@/lib/demo-data";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -43,11 +44,11 @@ export const InsightsScreen = () => {
     if (!question || timer.current || isThinking || !state.profile.insights) return;
     const previousQuestion = [...messages].reverse().find((message) => message.role === "user")?.content;
     const reply = getDemoReply(question, state, month, previousQuestion);
-    setMessages((current) => [...current, { id: crypto.randomUUID(), role: "user", content: question }]);
+    setMessages((current) => [...current, { id: createId(), role: "user", content: question }]);
     setDraft("");
     setIsThinking(true);
     timer.current = setTimeout(() => {
-      setMessages((current) => [...current, { id: crypto.randomUUID(), role: "assistant", content: reply }]);
+      setMessages((current) => [...current, { id: createId(), role: "assistant", content: reply }]);
       setIsThinking(false);
       timer.current = null;
     }, 650);

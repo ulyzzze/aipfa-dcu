@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { createId } from "@/lib/create-id";
 import { DownloadIcon, PencilIcon, PlusIcon, Trash2Icon } from "lucide-react";
 import { useDemo } from "@/components/demo-provider";
 import { categories, dateLabel, isTransaction, money, monthlyTransactions, type Category, type Transaction } from "@/lib/demo-data";
@@ -34,7 +35,7 @@ const TransactionForm = ({ transaction, onClose }: { transaction?: Transaction; 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const t: Transaction = { id: transaction?.id ?? crypto.randomUUID(), description: String(form.get("description")).trim(), date: String(form.get("date")), amount: Math.round(Number(form.get("amount")) * 100) * (type === "income" ? 1 : -1), category: type === "income" ? "Income" : form.get("category") as Category };
+    const t: Transaction = { id: transaction?.id ?? createId(), description: String(form.get("description")).trim(), date: String(form.get("date")), amount: Math.round(Number(form.get("amount")) * 100) * (type === "income" ? 1 : -1), category: type === "income" ? "Income" : form.get("category") as Category };
     if (!isTransaction(t)) { setError("Enter a valid date, description and an amount between €0.01 and €1,000,000."); return; }
     saveTransaction(t); onClose();
   };
