@@ -21,7 +21,7 @@ export const TransactionTable = ({ transactions, onEdit, onDelete }: { transacti
     <TableBody>{transactions.map((t) => <TableRow key={t.id}>
       <TableCell className="max-w-52 truncate font-medium">{t.description}</TableCell>
       <TableCell className="text-muted-foreground">{dateLabel(t.date)}</TableCell>
-      <TableCell><Badge variant="secondary">{t.category}</Badge></TableCell>
+      <TableCell><Badge variant="category" data-category={t.category}>{t.category}</Badge></TableCell>
       <TableCell className="text-right font-medium tabular-nums">{t.amount > 0 ? "+" : "−"}{money(Math.abs(t.amount))}</TableCell>
       {onEdit && <TableCell><div className="flex justify-end gap-1"><Button variant="ghost" size="icon-sm" aria-label={`Edit ${t.description}`} onClick={() => onEdit(t)}><PencilIcon /></Button><Button variant="ghost" size="icon-sm" aria-label={`Delete ${t.description}`} onClick={() => onDelete?.(t)}><Trash2Icon /></Button></div></TableCell>}
     </TableRow>)}</TableBody>

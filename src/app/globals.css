@@ -48,6 +48,7 @@ body {
 }
 
 @theme inline {
+  --color-category: var(--category-color, var(--foreground));
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -130,6 +131,13 @@ body {
 }
 
 :root {
+  --category-housing: #6d28d9;
+  --category-groceries: #0f766e;
+  --category-transport: #1d4ed8;
+  --category-shopping: #be185d;
+  --category-leisure: #854d0e;
+  --category-bills: #9a3412;
+  --category-income: #166534;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -195,6 +203,13 @@ body {
 }
 
 .dark {
+  --category-housing: #c4b5fd;
+  --category-groceries: #5eead4;
+  --category-transport: #93c5fd;
+  --category-shopping: #f9a8d4;
+  --category-leisure: #fde047;
+  --category-bills: #fdba74;
+  --category-income: #86efac;
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
@@ -251,6 +266,29 @@ body {
   --chart-marker-badge-foreground: oklch(0.15 0 0);
   --chart-segment-background: oklch(0.41 0.0127 248.14 / 0.25);
   --chart-segment-line: oklch(1 0 0 / 0.25);
+}
+
+/* Shared category accents for transaction lists and import previews. */
+[data-slot="badge"][data-category="Housing"] {
+  --category-color: var(--category-housing);
+}
+[data-slot="badge"][data-category="Groceries"] {
+  --category-color: var(--category-groceries);
+}
+[data-slot="badge"][data-category="Transport"] {
+  --category-color: var(--category-transport);
+}
+[data-slot="badge"][data-category="Shopping"] {
+  --category-color: var(--category-shopping);
+}
+[data-slot="badge"][data-category="Leisure"] {
+  --category-color: var(--category-leisure);
+}
+[data-slot="badge"][data-category="Bills"] {
+  --category-color: var(--category-bills);
+}
+[data-slot="badge"][data-category="Income"] {
+  --category-color: var(--category-income);
 }
 
 @layer base {

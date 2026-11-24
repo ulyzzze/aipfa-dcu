@@ -1,0 +1,15 @@
+date,description,amount,category
+2026-11-01,Sample salary payment,2800.00,Income
+2026-11-02,Sample apartment rent,-875.00,Housing
+2026-11-03,Sample weekly groceries,-62.45,Groceries
+2026-11-04,Sample bus pass,-35.00,Transport
+2026-11-05,Sample winter jacket,-79.90,Shopping
+2026-11-06,Sample cinema tickets,-24.00,Leisure
+2026-11-07,Sample electricity bill,-68.30,Bills
+2026-11-14,Sample freelance project,320.00,Income
+2026-11-16,Sample apartment maintenance,-45.00,Housing
+2026-11-18,"Sample market, fruit and vegetables",-27.60,Groceries
+2026-11-20,Sample train ticket,-18.50,Transport
+2026-11-22,Sample book purchase,-21.99,Shopping
+2026-11-24,Sample museum visit,-16.00,Leisure
+2026-11-26,Sample broadband bill,-39.99,Bills
